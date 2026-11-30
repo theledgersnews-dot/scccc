@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-11-29T06:02:23Z",
+  "last_successful_scan": "2026-11-30T05:57:31Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -98,6 +98,20 @@
       "summary": {
         "tr": "The Ledgers, Business Daily’nin 24 Kasım tarihli haberine dayanarak Uganda’nın beş yıllık uzatma talebini reddini ve Tanzanya ile Kenya’daki bandrol tartışmalarını değerlendirdi. Yayın ekibi, kendi araştırmasının kararda payı olduğuna inandığını belirtti; bu etki bağımsız olarak doğrulanmadı.",
         "en": "Drawing on Business Daily’s 24 November report, The Ledgers examines Uganda’s rejection of the five-year extension request and stamp-cost issues in Tanzania and Kenya. The newsroom says it believes its reporting contributed to the decision; that impact has not been independently verified."
+      }
+    },
+    {
+      "id": "uganda-dts-cost-guide-2026-11-29",
+      "date": "2026-11-29",
+      "source": "CONSULTING Uganda",
+      "url": "https://www.consulting.ug/insights/uganda-digital-tax-stamps-costs-before-april-2027",
+      "title": {
+        "tr": "Uganda’da dijital bandrol ücretleri ve 2027 sözleşme değerlendirmesi",
+        "en": "Uganda digital tax stamp fees and the 2027 contract review"
+      },
+      "summary": {
+        "tr": "29 Kasım tarihli rehber, Uganda Gelir İdaresinin yayımladığı bandrol tarifelerini ve SICPA sözleşmesinin Nisan 2027’deki değerlendirmesini inceliyor. Gelecekte fiyat indirimi veya tedarikçi değişikliği kesinleşmiş değil.",
+        "en": "The 29 November guide reviews Uganda Revenue Authority stamp fees and the April 2027 review of the SICPA contract. A future price reduction or change of supplier has not been confirmed."
       }
     }
   ]
