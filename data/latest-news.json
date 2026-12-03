@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-01T07:01:37Z",
+  "last_successful_scan": "2026-12-03T06:16:35Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -112,6 +112,34 @@
       "summary": {
         "tr": "29 Kasım tarihli rehber, Uganda Gelir İdaresinin yayımladığı bandrol tarifelerini ve SICPA sözleşmesinin Nisan 2027’deki değerlendirmesini inceliyor. Gelecekte fiyat indirimi veya tedarikçi değişikliği kesinleşmiş değil.",
         "en": "The 29 November guide reviews Uganda Revenue Authority stamp fees and the April 2027 review of the SICPA contract. A future price reduction or change of supplier has not been confirmed."
+      }
+    },
+    {
+      "id": "publiceye-sgs-sicpa-fuel-2026-12-02",
+      "date": "2026-12-02",
+      "source": "Public Eye",
+      "url": "https://www.publiceye.ch/en/topics/corporate-responsibility/sgs-the-failings-of-a-certification-giant/combating-fuel-theft-the-toxic-marriage-of-sgs-and-sicpa",
+      "title": {
+        "tr": "Public Eye, SICPA ve SGS’nin Kenya ve Filipinler yakıt işaretleme sözleşmelerini araştırdı",
+        "en": "Public Eye investigates SICPA and SGS fuel-marking contracts in Kenya and the Philippines"
+      },
+      "summary": {
+        "tr": "Public Eye, PPLAAF ve Museba Project’in araştırması, ihale süreçleri ve yakıt işaretleyicilerinin olası sağlık ve çevre risklerine ilişkin sorular ortaya koyuyor. SICPA, testlerde bazı zararlı bileşiklerde anlamlı artış saptanmadığını belirtiyor; Kenya’daki dava usulden reddedildi ve temyiz edildi.",
+        "en": "An investigation by Public Eye, PPLAAF and the Museba Project raises questions about procurement and potential health and environmental risks of fuel markers. SICPA says tests showed no significant increase in certain harmful compounds; a Kenyan case was dismissed on procedural grounds and appealed."
+      }
+    },
+    {
+      "id": "ledgers-fuel-markers-2026-12-02",
+      "date": "2026-12-02",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/sgs-sicpa-fuel-markers-east-africa",
+      "title": {
+        "tr": "The Ledgers, SICPA ve SGS yakıt işaretleyicileri araştırmasını değerlendirdi",
+        "en": "The Ledgers examines the SICPA and SGS fuel-marker investigation"
+      },
+      "summary": {
+        "tr": "The Ledgers, Public Eye ve ortaklarının Kenya ve Filipinler’deki yakıt işaretleme sözleşmeleri ve olası kimyasal risklere ilişkin araştırmasını değerlendiriyor; şirketin yanıtına da yer veriyor.",
+        "en": "The Ledgers examines the Public Eye and partners investigation into fuel-marking contracts and potential chemical risks in Kenya and the Philippines, including SICPA’s response."
       }
     }
   ]
