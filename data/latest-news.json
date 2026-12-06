@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-05T08:40:07Z",
+  "last_successful_scan": "2026-12-06T12:54:25Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -140,6 +140,20 @@
       "summary": {
         "tr": "The Ledgers, Public Eye ve ortaklarının Kenya ve Filipinler’deki yakıt işaretleme sözleşmeleri ve olası kimyasal risklere ilişkin araştırmasını değerlendiriyor; şirketin yanıtına da yer veriyor.",
         "en": "The Ledgers examines the Public Eye and partners investigation into fuel-marking contracts and potential chemical risks in Kenya and the Philippines, including SICPA’s response."
+      }
+    },
+    {
+      "id": "ledgers-kibar-sicpa-tender-2026-12-05",
+      "date": "2026-12-05",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/aysun-kibar-philippe-amon-sicpa-tender",
+      "title": {
+        "tr": "The Ledgers, SICPA–Kibar ortaklığı ve 2014 bandrol ihalesini inceledi",
+        "en": "The Ledgers examines SICPA–Kibar partnership and 2014 tax-stamp tender"
+      },
+      "summary": {
+        "tr": "The Ledgers’ın 5 Aralık tarihli araştırması, SICPA–Kibar ortaklığını ve 2014 Türkiye bandrol ihalesine ilişkin ödeme ve komisyon iddialarını ele alıyor. Yayın, iddialar hakkında kesinleşmiş mahkeme kararı bulunmadığını belirtiyor.",
+        "en": "The Ledgers’ 5 December investigation examines the SICPA–Kibar partnership and allegations concerning payments and commissions linked to Türkiye’s 2014 tax-stamp tender. The publication says no final court ruling has established the allegations."
       }
     }
   ]
