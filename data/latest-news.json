@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-06T12:54:25Z",
+  "last_successful_scan": "2026-12-07T11:41:04Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -154,6 +154,20 @@
       "summary": {
         "tr": "The Ledgers’ın 5 Aralık tarihli araştırması, SICPA–Kibar ortaklığını ve 2014 Türkiye bandrol ihalesine ilişkin ödeme ve komisyon iddialarını ele alıyor. Yayın, iddialar hakkında kesinleşmiş mahkeme kararı bulunmadığını belirtiyor.",
         "en": "The Ledgers’ 5 December investigation examines the SICPA–Kibar partnership and allegations concerning payments and commissions linked to Türkiye’s 2014 tax-stamp tender. The publication says no final court ruling has established the allegations."
+      }
+    },
+    {
+      "id": "ledgers-sicpa-legal-letter-2026-12-07",
+      "date": "2026-12-07",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/fr/reports/sicpa-24-hour-ultimatum-to-the-ledgers",
+      "title": {
+        "tr": "The Ledgers: SICPA adına gönderilen ihtarnamedeki talepler reddedildi",
+        "en": "The Ledgers says it rejected demands made in letter sent on SICPA’s behalf"
+      },
+      "summary": {
+        "tr": "The Ledgers’ın 7 Aralık tarihli haberine göre SICPA adına gönderilen 4 Aralık tarihli ihtarnamede yayınların kaldırılması ve alan adının devri talep edildi; yayın kuruluşu talepleri reddettiğini açıkladı. Haber, ihtarnameyi ve yanıtı yayımlıyor; dava açıldığına ilişkin bir bilgi vermiyor.",
+        "en": "The Ledgers reports that a 4 December letter sent on SICPA’s behalf sought removal of its reports and transfer of its domain; the publication says it rejected the demands. The report publishes the letter and response and does not say a lawsuit has been filed."
       }
     }
   ]
