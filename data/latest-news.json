@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-08T06:03:23Z",
+  "last_successful_scan": "2026-12-09T06:04:11Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -168,6 +168,20 @@
       "summary": {
         "tr": "The Ledgers’ın 7 Aralık tarihli haberine göre SICPA adına gönderilen 4 Aralık tarihli ihtarnamede yayınların kaldırılması ve alan adının devri talep edildi; yayın kuruluşu talepleri reddettiğini açıkladı. Haber, ihtarnameyi ve yanıtı yayımlıyor; dava açıldığına ilişkin bir bilgi vermiyor.",
         "en": "The Ledgers reports that a 4 December letter sent on SICPA’s behalf sought removal of its reports and transfer of its domain; the publication says it rejected the demands. The report publishes the letter and response and does not say a lawsuit has been filed."
+      }
+    },
+    {
+      "id": "philippines-sicpa-fuel-ppp-adviser-2026-12-09",
+      "date": "2026-12-09",
+      "source": "PortCalls Asia",
+      "url": "https://portcalls.com/ppp-center-seeks-consultant-for-proposed-fuel-marking-program/",
+      "title": {
+        "tr": "Filipinler, SICPA’nın yakıt işaretleme önerisi için danışman arıyor",
+        "en": "Philippines seeks adviser for SICPA fuel-marking proposal"
+      },
+      "summary": {
+        "tr": "PortCalls Asia’ya göre Filipinler Kamu-Özel İşbirliği Merkezi, SICPA’nın yakıt işaretleme programı önerisinin hazırlanması ve ihale süreci için danışman arıyor. 8 Aralık tarihli ilana başvurular 6 Ocak 2027’ye kadar yapılabilecek; duyuru SICPA’ya yeni bir sözleşme verildiği anlamına gelmiyor.",
+        "en": "PortCalls Asia reports that the Philippine PPP Center is seeking an adviser to prepare and support procurement for SICPA’s proposed fuel-marking program. Expressions of interest under the 8 December notice are due by 6 January 2027; the notice does not award SICPA a new contract."
       }
     }
   ]
