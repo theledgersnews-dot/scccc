@@ -22,7 +22,7 @@
       const article = document.createElement('article'); article.className = 'latest-item';
       const meta = document.createElement('div'); meta.className = 'latest-meta';
       const time = document.createElement('time'); time.textContent = item.date || (tr ? 'Tarih bilinmiyor' : 'Date unknown'); if(item.date) time.dateTime = item.date;
-      const source = document.createElement('span'); source.textContent = item.source ? '· ' + item.source : '';
+      const source = document.createElement('span'); source.className = 'latest-source'; source.textContent = item.source || '';
       meta.append(time,source);
       const h = document.createElement('h3'), a = document.createElement('a'); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title; h.append(a);
       const p = document.createElement('p'); p.className = 'latest-summary'; p.textContent = item.summary || '';
