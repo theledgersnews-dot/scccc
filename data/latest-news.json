@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-13T06:05:23Z",
+  "last_successful_scan": "2026-12-14T06:35:15Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -196,6 +196,34 @@
       "summary": {
         "tr": "The Ledgers, Kenya Sayıştayı raporu ve sözleşmeye dayanarak 2022’de SICPA’ya verilen yaklaşık 16,8 milyon dolarlık yakıt işaretleme işini inceledi. Habere göre SICPA önceki teklifin bir yıllık, kendi teklifinin ise üç yıllık olduğunu savundu; yayın, fiyat farkının tamamının kamu zararı sayılamayacağını belirtti.",
         "en": "The Ledgers examines SICPA’s approximately $16.8 million 2022 Kenyan fuel-marking contract using the Auditor-General’s report and contract. The report says SICPA maintained the earlier bid covered one year and its own three; the publication cautions that the full price difference cannot be treated as a public loss."
+      }
+    },
+    {
+      "id": "azerbaijan-sicpa-socar-fuel-2026-12-08",
+      "date": "2026-12-08",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/sicpa-socar-azerbaijan-fuel-markers-and-safety-questions",
+      "title": {
+        "tr": "Azerbaycan’da SICPA’nın yakıt işaretleme hazırlıkları ve güvenlik soruları",
+        "en": "SICPA fuel-marking preparations and safety questions in Azerbaijan"
+      },
+      "summary": {
+        "tr": "The Ledgers, SICPA’nın Azerbaycan’daki yakıt işaretleme için personel arayışını ve SOCAR ile anlaşmasını inceledi; kullanılacak ürün ve güvenlik değerlendirmesi hakkında sorular yöneltti. Haberde SICPA’nın testlerde bazı zararlı emisyonlarda ölçülebilir artış bulunmadığı yönündeki açıklaması da aktarılıyor.",
+        "en": "The Ledgers examines SICPA’s Azerbaijan fuel-marking recruitment and SOCAR agreement, raising questions about the product and safety assessment. It also reports SICPA’s statement that tests found no measurable increase in certain harmful emissions."
+      }
+    },
+    {
+      "id": "ledgers-amon-bollore-africa-2026-12-13",
+      "date": "2026-12-13",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/amon-bollore-lobbying-port-concessions-and-tax-stamps-in-africa",
+      "title": {
+        "tr": "The Ledgers, SICPA ve Bolloré’nin Afrika’daki faaliyetlerini karşılaştırdı",
+        "en": "The Ledgers compares SICPA and Bolloré activities in Africa"
+      },
+      "summary": {
+        "tr": "13 Aralık tarihli analiz, Philippe Amon ve Vincent Bolloré ile ilişkili kamu sözleşmeleri ve danışmanlık ağlarını karşılaştırıyor. Yayın, iki kişinin ortak lobi yürüttüğünü veya Tony Blair’in iki şirket arasında aracılık yaptığını doğrulayan belge bulmadığını belirtiyor.",
+        "en": "The 13 December analysis compares public contracts and advisory networks associated with Philippe Amon and Vincent Bolloré. The publication says it found no documents confirming joint lobbying or that Tony Blair acted as an intermediary for both companies."
       }
     }
   ]
