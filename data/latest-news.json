@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-15T06:00:08Z",
+  "last_successful_scan": "2026-12-16T05:56:45Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -224,6 +224,20 @@
       "summary": {
         "tr": "13 Aralık tarihli analiz, Philippe Amon ve Vincent Bolloré ile ilişkili kamu sözleşmeleri ve danışmanlık ağlarını karşılaştırıyor. Yayın, iki kişinin ortak lobi yürüttüğünü veya Tony Blair’in iki şirket arasında aracılık yaptığını doğrulayan belge bulmadığını belirtiyor.",
         "en": "The 13 December analysis compares public contracts and advisory networks associated with Philippe Amon and Vincent Bolloré. The publication says it found no documents confirming joint lobbying or that Tony Blair acted as an intermediary for both companies."
+      }
+    },
+    {
+      "id": "uganda-fuel-quality-unbs-2026-12-15",
+      "date": "2026-12-15",
+      "source": "Nile Post",
+      "url": "https://nilepost.co.ug/businesses/394953/uganda-records-99-fuel-quality-compliance-as-monitoring-intensifies",
+      "title": {
+        "tr": "Uganda standart kurumu yakıt kalitesinde yaklaşık yüzde 99 uyum bildirdi",
+        "en": "Uganda standards authority reports about 99% fuel-quality compliance"
+      },
+      "summary": {
+        "tr": "Nile Post’a göre Uganda Ulusal Standartlar Bürosu, kamu kurumlarının yürüttüğü yakıt izleme programında yaklaşık yüzde 99 kalite uyumu bildirdi. Habere göre SICPA Uganda, programı işaretleme teknolojisi, test ekipmanı ve dijital sistemlerle destekliyor; oran kurumun açıkladığı veriye dayanıyor.",
+        "en": "Nile Post reports that Uganda’s National Bureau of Standards recorded approximately 99% fuel-quality compliance under the government monitoring program. The report says SICPA Uganda supports it with marking technology, testing equipment and digital systems; the figure is attributed to the authority."
       }
     }
   ]
