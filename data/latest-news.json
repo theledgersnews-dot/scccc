@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-16T05:56:45Z",
+  "last_successful_scan": "2026-12-17T06:01:15Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -238,6 +238,20 @@
       "summary": {
         "tr": "Nile Post’a göre Uganda Ulusal Standartlar Bürosu, kamu kurumlarının yürüttüğü yakıt izleme programında yaklaşık yüzde 99 kalite uyumu bildirdi. Habere göre SICPA Uganda, programı işaretleme teknolojisi, test ekipmanı ve dijital sistemlerle destekliyor; oran kurumun açıkladığı veriye dayanıyor.",
         "en": "Nile Post reports that Uganda’s National Bureau of Standards recorded approximately 99% fuel-quality compliance under the government monitoring program. The report says SICPA Uganda supports it with marking technology, testing equipment and digital systems; the figure is attributed to the authority."
+      }
+    },
+    {
+      "id": "ledgers-sicpa-vietnam-turkey-2026-12-16",
+      "date": "2026-12-16",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/sicpa-vietnam-and-turkey-tax-stamp-tender",
+      "title": {
+        "tr": "Vietnam ve Türkiye’de SICPA: Yeni anlaşma ve bandrol ihalesi araştırıldı",
+        "en": "SICPA in Vietnam and Türkiye: New agreement and tax-stamp tender examined"
+      },
+      "summary": {
+        "tr": "The Ledgers, Türkiye’deki 2014 bandrol ihalesine ilişkin iddiaları ve Vietnam güvenlik sanayii kurumunun SICPA ile anlaşmasını inceledi. Vietnam basını anlaşmayı 6 Aralık’ta bildirdi; imza tarihi, bedeli ve kapsamı açıklanmadı. Yayın, Türkiye’deki iddialarla ilgili İsviçre savcılığının soruşturma duyurusu yapmadığını belirtiyor.",
+        "en": "The Ledgers examines allegations concerning Türkiye’s 2014 tax-stamp tender and an agreement between SICPA and Vietnam’s security-industry authority. Vietnamese media reported the agreement on 6 December without its signing date, value or scope. The publication says Swiss prosecutors have not announced an investigation into the Türkiye allegations."
       }
     }
   ]
