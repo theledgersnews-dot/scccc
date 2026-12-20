@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-19T07:24:57Z",
+  "last_successful_scan": "2026-12-20T06:13:45Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -266,6 +266,20 @@
       "summary": {
         "tr": "The Ledgers, 2018 yakıt işaretleme ihalesini ve sözleşmenin gümrük idaresindeki yönetim değişikliği sırasında imzalanmasını inceledi. Yayın, mevcut belgelerin imza yetkisinin bulunmadığını ortaya koymadığını ve önceden anlaşma iddiasını doğrulayamadığını belirtiyor.",
         "en": "The Ledgers examines the 2018 fuel-marking tender and contract signature during a change in customs leadership. It says available records do not establish a lack of signing authority and that it could not corroborate an alleged prior agreement."
+      }
+    },
+    {
+      "id": "philippines-sicpa-sgs-report-sponsorship-2026-12-19",
+      "date": "2026-12-19",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/philippines-sicpa-sgs-atlantic-council-fuel-marking-report-sponsors",
+      "title": {
+        "tr": "Filipinler: SICPA ve SGS’nin sponsor olduğu yakıt işaretleme raporu incelendi",
+        "en": "Philippines: SICPA and SGS sponsorship of fuel-marking report examined"
+      },
+      "summary": {
+        "tr": "The Ledgers, SICPA ve SGS’nin sponsor olarak açıkça belirtildiği 2020 Atlantic Council raporunun Filipinler’de yakıt işaretlemeye yönelik itirazları ele alışını inceledi. Habere göre Atlantic Council, analiz ve sonuçların yazarlara ait olduğunu ve bağışçıların sonuçları belirlemediğini açıklıyor.",
+        "en": "The Ledgers examines a 2020 Atlantic Council report on objections to fuel marking in the Philippines that openly named SICPA and SGS as sponsors. The article says the Atlantic Council assigns responsibility for its analysis and conclusions to the authors and states donors do not determine them."
       }
     }
   ]
