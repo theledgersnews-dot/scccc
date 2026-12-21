@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-20T06:13:45Z",
+  "last_successful_scan": "2026-12-21T05:56:17Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -280,6 +280,20 @@
       "summary": {
         "tr": "The Ledgers, SICPA ve SGS’nin sponsor olarak açıkça belirtildiği 2020 Atlantic Council raporunun Filipinler’de yakıt işaretlemeye yönelik itirazları ele alışını inceledi. Habere göre Atlantic Council, analiz ve sonuçların yazarlara ait olduğunu ve bağışçıların sonuçları belirlemediğini açıklıyor.",
         "en": "The Ledgers examines a 2020 Atlantic Council report on objections to fuel marking in the Philippines that openly named SICPA and SGS as sponsors. The article says the Atlantic Council assigns responsibility for its analysis and conclusions to the authors and states donors do not determine them."
+      }
+    },
+    {
+      "id": "philippines-sicpa-ppp-match-2026-12-20",
+      "date": "2026-12-20",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/philippines-sicpa-fuel-marking-30-day-right-to-match",
+      "title": {
+        "tr": "Filipinler’de SICPA’nın yakıt projesi önerisi ve teklif eşleştirme hakkı",
+        "en": "SICPA fuel project proposal and right to match in the Philippines"
+      },
+      "summary": {
+        "tr": "The Ledgers, SICPA’nın Filipinler’deki yakıt işaretleme önerisini ve rekabet sürecini inceledi. Habere göre proje onaylanıp rakip tekliflere açılırsa, ilk teklif sahibi olarak SICPA’ya en iyi rakip teklifi eşleştirmesi için 30 gün tanınacak; proje henüz onay bekliyor.",
+        "en": "The Ledgers examines SICPA’s proposed Philippine fuel-marking project and competitive process. It reports that if the project is approved and opened to challengers, SICPA as original proponent would have 30 days to match the best competing offer; the project remains pending approval."
       }
     }
   ]
