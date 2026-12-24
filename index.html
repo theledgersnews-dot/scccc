@@ -853,6 +853,40 @@ main:not(.is-factory){background:radial-gradient(120% 90% at 50% 0,#0000 30%,#00
 @media(min-height:521px) and (min-width:1181px) and (max-width:1300px){.top .tabs :is(button,a){font-size:12px;gap:4px;padding-inline:6px}.top .stats .meter{width:48px}}
 @media(min-height:521px) and (min-width:1411px) and (max-width:1510px){.top .brand b{max-width:100px}.top{gap:10px}.top .tabs :is(button,a){padding-inline:9px}.top .stats{gap:10px}}
 .title a.link{text-underline-offset:3px}
+/* v12 mobile controls */
+.tab-factory #app{touch-action:pan-x pan-y}
+.fview,.scene :is(.plot,.chip){touch-action:none}
+.cinein .ov>*,.toast:not(.go){pointer-events:none}
+@media (pointer:coarse),(max-width:820px),(max-height:520px){
+  .plot:hover:not(:disabled){scale:1}
+  .scene .plot:disabled{pointer-events:none}
+  .chip{min-height:42px;justify-content:center}
+  .chip:before{inset:-2px -4px}
+  .plot{min-height:44px;justify-content:center}
+  .pop .x{width:44px;height:44px;top:0;right:0;font-size:22px;color:var(--ink)}
+  #sheet .pop{max-height:calc(100dvh - var(--tabh) - 18px);overflow-y:auto;overscroll-behavior:contain}
+  .fview .camreset,.fview .cinebtn{min-height:44px;min-width:44px}
+  .fview.sel-open .cinebtn{visibility:hidden}
+}
+@media(max-height:520px) and (min-width:560px){
+  .fview .camreset{bottom:6px;right:6px}
+  .fview .cinebtn{bottom:58px;right:6px}
+  .fview .camreset{justify-content:center;padding:0 10px}
+  .fview .camreset span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fview .hud-bar{max-width:calc(100% - 116px)}
+  #sheet .pop{max-height:calc(100dvh - 60px)}
+}
+@media(max-width:820px),(max-height:520px){
+  #sheet:not(:empty)~#toasts{z-index:33}
+  .tab-factory:has(#camreset:not([hidden])) #toasts{left:8px;transform:none;width:min(480px,calc(100vw - 146px))}
+}
+@media(max-width:365px) and (min-height:521px){
+  .top{gap:7px;padding-inline:8px}
+  .top .speed button{width:36px}
+  .top .clock b{font-size:14px}
+  .top .clock span,.top .stat span{font-size:8px;letter-spacing:.08em}
+  .top .stats{gap:6px}
+}
 </style></head>
 <body><div id="title" class="title" hidden></div><div id="app"></div><div id="sheet"></div><div id="veil"></div><div id="toasts" aria-live="polite"></div>
 <dialog class="archive-reader" id="archive-reader" aria-labelledby="archive-reader-title"><div class="archive-reader-head"><strong id="archive-reader-title"></strong><button class="btn ghost" type="button" id="archive-reader-close"></button></div></dialog>
@@ -2162,7 +2196,7 @@ function camClamp(){
 function camPan(dx,dy){const c=G3.cam;c.gx-=dx/SC.W*c.hx*c.gk;c.gy+=dy/SC.H*c.hy*c.gk;camClamp();c.user=true;}
 function camOrbit(dx,dy){const c=G3.cam;c.glx-=dx*0.006;c.gly+=dy*0.005;camClamp();c.user=true;}
 function camZoom(f,sx,sy){const c=G3.cam,u=sx/SC.W-0.5,v=0.5-sy/SC.H,k0=c.gk,k1=Math.max(1/ZMAX,Math.min(1,k0/f));c.gx+=u*c.hx*(k0-k1);c.gy+=v*c.hy*(k0-k1);c.gk=k1;camClamp();c.user=true;}
-function camReset(){const c=G3.cam;c.gx=c.bx;c.gy=c.by;c.gk=1;c.glx=c.gly=0;c.user=false;c.focus=null;camClamp();}
+function camReset(){const c=G3.cam;c.intro=null;PT.lastEmpty=0;c.gx=c.bx;c.gy=c.by;c.gk=1;c.glx=c.gly=0;c.user=false;c.focus=null;camClamp();}
 function camFocus(X,Z,zoom,oy,ox){
   const c=G3.cam;if(!c.focus)c.saved=[c.gx,c.gy,c.gk,c.user,c.glx,c.gly];c.focus=[X,Z];c.gk=Math.max(1/ZMAX,1/zoom);c.glx=c.gly=0;const p=plUV(X,1.5,Z);c.gx=p[0]+c.hx*c.gk*(ox||0);c.gy=p[1]-c.hy*c.gk*(oy||0);camClamp();
 }
@@ -3261,7 +3295,7 @@ const COARSE=!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches
 const tapify=s=>!COARSE?s:LANG==='en'?String(s).replace(/\bclicking\b/g,'tapping').replace(/\bClick\b/g,'Tap').replace(/\bclick\b/g,'tap'):String(s).replace(/tıklayarak/g,'dokunarak').replace(/tıklayıp/g,'dokunup').replace(/tıklarsan/g,'dokunursan').replace(/tıkla/g,'dokun');
 const isPhone=()=>window.matchMedia('(max-width:820px),(max-height:520px)').matches;
 const isWide=()=>window.matchMedia('(max-height:520px) and (min-width:560px)').matches; // yatay telefon
-const PT={ptrs:new Map(),moved:false,pd:0,sx:0,sy:0,lastEmpty:0};
+const PT={ptrs:new Map(),moved:false,orb:false,lastEmpty:0,scene:null};
 let cv2=null,ctx2=null; // etiketlerin üstünde kalan çizim katmanı
 function viewInset(mode){
   if(mode==='port')return {l:4,r:4,t:46,b:62};
@@ -3277,8 +3311,9 @@ function renderFactory(){
     <button class="hud cinebtn" data-act="cine" title="${L('Sinema modu (C)','Cinema mode (C)')}" aria-label="${L('Sinema modu','Cinema mode')}">${ic('film')}</button>
     <div class="hud hud-bar" id="hud-bar"></div><div id="popdock"></div><i class="lbx t"></i><i class="lbx b"></i></div>`;
   cv=$('cv');ctx=cv.getContext('2d');cv2=$('cv2');ctx2=cv2.getContext('2d');UI.sigs={};UI.hover=null;UI.sizeSig='';
+  const owner=cv;
   const ready=()=>{
-    if(!cv.isConnected)return;
+    if(!$('scene')||!cv.isConnected||cv!==owner)return;
     G3.pref=prefs.gfx;init3D();
     if(!G3.ready&&!G3.failed){ // görüntü paketi hâlâ açılıyor
       const q=$('sload');if(q){q.style.setProperty('--p',String(G3.load||0));const b=q.querySelector('b');if(b)b.textContent=pc(Math.round((G3.load||0)*100));}setTimeout(ready,90);return;
@@ -3299,50 +3334,142 @@ function sizeCanvas(force,keep){
   if(!cv||!cv.isConnected)return;
   const sc=$('scene'),w=sc.clientWidth,h=sc.clientHeight;if(w<10||h<10)return;
   const mode=w/h<1?'port':'land',dpr=window.devicePixelRatio||1,od=Math.min(2,dpr),sig=w+'x'+h+mode+(G3.ready?G3.q.name:'');
-  if(!force&&UI.sizeSig===sig)return;UI.sizeSig=sig;
+  if(!force&&UI.sizeSig===sig)return;
+  if(UI.sizeSig&&G3.ready&&G3.cam.mode!==mode)clearTouch();
+  UI.sizeSig=sig;
   // büyük ekranda etiketler ve kartlar bir miktar büyür
   {let k=isPhone()?1:Math.min(1.35,w/1400,h/800);k=k<1.06?1:Math.round(k*20)/20;G3.uiK=k;const fv=$('fview');if(fv)fv.style.setProperty('--uik',String(k));}
   cv.width=cv2.width=Math.round(w*od);cv.height=cv2.height=Math.round(h*od);UI.odpr=od;
   if(G3.ready){const same=keep&&G3.cam.mode===mode;resize3D(w,h,dpr);setView(mode,viewInset(mode),same);if(same)camClamp();}else{SC.W=w;SC.H=h;VIEW.mode=mode;}
   UI.sigs={};UI.ovDirty=true;if(S&&$('ov'))tickFactory(true);
 }
+function clearTouch(){
+  const sc=PT.scene,ids=[...PT.ptrs.keys()];
+  PT.ptrs.clear();PT.moved=false;PT.orb=false;PT.lastEmpty=0;
+  if(sc){
+    sc.style.cursor='';
+    for(const id of ids)try{if(sc.hasPointerCapture(id))sc.releasePointerCapture(id);}catch(_){}
+  }
+}
+window.addEventListener('blur',clearTouch);
+window.addEventListener('pagehide',clearTouch);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTouch();});
 function bindScene(sc){
-  const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
-  sc.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.chip,.plot'))return;
+  clearTouch();PT.scene=sc;
+  const host=sc.parentElement;
+  let handled=null;
+  const at=e=>{
+    const r=sc.getBoundingClientRect();
+    return [(e.clientX-r.left)*SC.W/r.width,(e.clientY-r.top)*SC.H/r.height];
+  };
+  const capture=id=>{try{sc.setPointerCapture(id);}catch(_){}};
+  // Start from the displayed frame, even when the opening camera is still moving.
+  function takeCamera(){
+    PT.moved=true;PT.lastEmpty=0;
+    if(!G3.ready)return;
+    const c=G3.cam;
+    if(UI.sel&&isPhone()){UI.sel=null;tickFactory(true);c.focus=null;}
+    Object.assign(c,{intro:null,gx:c.cx,gy:c.cy,gk:c.k,glx:c.lx,gly:c.ly,user:true});
+    camClamp();
+  }
+  function syncCamera(){
+    const c=G3.cam;
+    Object.assign(c,{cx:c.gx,cy:c.gy,k:c.gk,lx:c.glx,ly:c.gly});
+    camApply();UI.ovDirty=true;
+  }
+  host.addEventListener('pointerdown',e=>{
+    handled=null;
+    if(UI.modal||!S||S.over||$('sload')||e.target.closest('.pop'))return;
     if(CINE.on){if(CINE.intro)cineSkip();else cineWake();return;}
-    try{sc.setPointerCapture(e.pointerId);}catch(err){}
-    PT.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(PT.ptrs.size===1){PT.moved=false;PT.sx=e.clientX;PT.sy=e.clientY;PT.orb=e.button===2||e.ctrlKey||e.altKey;}else{PT.moved=true;PT.pd=0;PT.orb=false;PT.pa=undefined;}
-  });
-  sc.addEventListener('pointermove',e=>{
+    const ctl=e.target.closest('button,a'),hud=!sc.contains(e.target);
+    if(e.pointerType==='mouse'&&(ctl||hud))return;
+    const [x,y]=at(e);
+    if(e.isPrimary&&e.pointerType==='touch'&&PT.ptrs.size)clearTouch();
+    const p={x,y,sx:x,sy:y,ctl,hud};
+    PT.ptrs.set(e.pointerId,p);
+    if(PT.ptrs.size===1){
+      PT.moved=false;PT.orb=e.button===2||e.ctrlKey||e.altKey;
+      if(ctl||hud)PT.lastEmpty=0;
+      if(!hud)capture(e.pointerId);
+    }else{
+      if(!PT.moved)takeCamera();
+      PT.orb=false;
+      for(const id of PT.ptrs.keys())capture(id);
+    }
+  },true);
+  host.addEventListener('pointermove',e=>{
     const p=PT.ptrs.get(e.pointerId);
-    if(!p){ // fare gezinmesi
+    if(!p){
       if(CINE.on){cineWake();return;}
-      if(e.pointerType==='mouse'){const r=cv.getBoundingClientRect();G3.mx=((e.clientX-r.left)/r.width-0.5)*2;G3.my=((e.clientY-r.top)/r.height-0.5)*2;}
-      if(e.pointerType==='mouse'&&G3.ready&&S&&!UI.modal){const [x,y]=at(e),hit=e.target===cv||e.target===G3.canvas?pickAt(x,y):null;UI.hover=hit&&hit.t==='w'?hit.id:null;G3.hoverW=UI.hover;sc.style.cursor=hit&&(hit.t!=='m'||S.b[hit.key])?'pointer':'';}
+      if(e.pointerType==='mouse'&&sc.contains(e.target)){
+        const [x,y]=at(e);
+        G3.mx=2*x/SC.W-1;G3.my=2*y/SC.H-1;
+        if(G3.ready&&S&&!UI.modal){
+          const hit=e.target===G3.canvas?pickAt(x,y):null;
+          UI.hover=hit&&hit.t==='w'?hit.id:null;G3.hoverW=UI.hover;
+          sc.style.cursor=hit&&(hit.t!=='m'||S.b[hit.key])?'pointer':'';
+        }
+      }
       return;
     }
-    const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
-    if(!G3.ready)return;
+    const [x,y]=at(e),ox=p.x,oy=p.y;
+    p.x=x;p.y=y;
     if(PT.ptrs.size===1){
-      if(!PT.moved&&Math.hypot(e.clientX-PT.sx,e.clientY-PT.sy)>9)PT.moved=true;
-      if(PT.moved){if(PT.orb)camOrbit(dx,dy);else camPan(dx,dy);sc.style.cursor='grabbing';}
-    }else if(PT.ptrs.size===2){
-      const [a,b]=[...PT.ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=cv.getBoundingClientRect();
-      if(PT.pd>0&&d>0)camZoom(d/PT.pd,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);
-      PT.pd=d;camPan(dx/2,dy/2);
-      {const an=Math.atan2(b.y-a.y,b.x-a.x);if(PT.pa!==undefined){let q=an-PT.pa;q=Math.atan2(Math.sin(q),Math.cos(q));if(Math.abs(q)<0.5)camOrbit(q*57.3/0.16,0);}PT.pa=an;}
+      if(!PT.moved){
+        if(p.hud||Math.hypot(x-p.sx,y-p.sy)<=(e.pointerType==='mouse'?5:10))return;
+        takeCamera();capture(e.pointerId);
+        if(G3.ready){
+          if(PT.orb)camOrbit(x-p.sx,y-p.sy);else camPan(x-p.sx,y-p.sy);
+        }
+      }else if(G3.ready){
+        if(PT.orb)camOrbit(x-ox,y-oy);else camPan(x-ox,y-oy);
+      }
+      sc.style.cursor='grabbing';
+    }else if(PT.ptrs.size===2&&G3.ready){
+      const [a,b]=PT.ptrs.values(),q=a===p?b:a;
+      const d0=Math.hypot(ox-q.x,oy-q.y),d1=Math.hypot(x-q.x,y-q.y);
+      // Use the previous midpoint as the anchor, then translate it to the new midpoint.
+      if(d0>3&&d1>3){
+        camZoom(d1/d0,(ox+q.x)/2,(oy+q.y)/2);
+        const da=Math.atan2((ox-q.x)*(y-q.y)-(oy-q.y)*(x-q.x),(ox-q.x)*(x-q.x)+(oy-q.y)*(y-q.y));
+        if(Math.abs(da)<0.5)camOrbit(da*57.3/0.16,0);
+      }
+      camPan((x-ox)/2,(y-oy)/2);
     }
+    if(G3.ready&&PT.moved&&e.pointerType!=='mouse')syncCamera();
   });
+  // A captured touch belongs to its original control even while the labels are moving.
+  // Pointer-generated clicks following a handled release must not activate it twice.
   const up=e=>{
-    const had=PT.ptrs.delete(e.pointerId);PT.pd=0;sc.style.cursor='';
-    if(had&&PT.ptrs.size===0&&!PT.moved&&!PT.orb&&e.type==='pointerup'){PT.tapT=e.timeStamp;sceneTap(e,at(e));}
+    const p=PT.ptrs.get(e.pointerId);if(!p)return;
+    PT.ptrs.delete(e.pointerId);
+    if(!PT.ptrs.size)sc.style.cursor='';
+    const tap=e.type==='pointerup'&&!PT.moved&&!PT.orb&&!PT.ptrs.size;
+    if(p.hud&&tap)return;
+    if(e.type==='pointerup')handled={t:e.timeStamp,x:e.clientX,y:e.clientY};
+    if(!tap||UI.modal||CINE.on||!sc.isConnected||!S||S.over){PT.lastEmpty=0;return;}
+    const [x,y]=at(e);
+    if(Math.hypot(x-p.sx,y-p.sy)>12)return;
+    if(p.ctl){
+      const el=p.ctl.isConnected?p.ctl:$(p.ctl.id);
+      if(el&&sc.contains(el)&&!el.disabled&&el.dataset.act===p.ctl.dataset.act)act(el.dataset.act,el,e);
+      return;
+    }
+    if(UI.sel&&isPhone()){UI.sel=null;selChanged();return;}
+    sceneTap(e,[x,y]);
   };
-  // dokunuş sahneye yapıldıysa, tarayıcının yakındaki etikete yönlendirdiği tıklama ikinci bir işlem başlatmasın
-  sc.addEventListener('click',e=>{if(PT.tapT!==undefined&&Math.abs(e.timeStamp-PT.tapT)<80&&e.target.closest&&e.target.closest('.chip,.plot')){e.stopPropagation();e.preventDefault();}},true);
-  sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
-  sc.addEventListener('pointerleave',()=>{UI.hover=null;G3.mx=G3.my=0;});
+  host.addEventListener('click',e=>{
+    if(!handled||e.detail===0||Math.abs(e.timeStamp-handled.t)>500)return;
+    if(Math.hypot(e.clientX-handled.x,e.clientY-handled.y)>24)return;
+    handled=null;e.preventDefault();e.stopPropagation();
+  },true);
+  host.addEventListener('pointerup',up,true);
+  host.addEventListener('pointercancel',up,true);
+  host.addEventListener('lostpointercapture',e=>{if(e.target===sc)up(e);});
+  host.addEventListener('pointerleave',e=>{
+    if(!sc.hasPointerCapture(e.pointerId))up(e);
+    UI.hover=null;G3.mx=G3.my=0;
+  });
   sc.addEventListener('wheel',e=>{if(!G3.ready||UI.modal||CINE.on)return;e.preventDefault();const [x,y]=at(e);camZoom(Math.exp(-e.deltaY*0.0016),x,y);},{passive:false});
   sc.addEventListener('contextmenu',e=>e.preventDefault());
 }
@@ -3351,12 +3478,16 @@ function sceneTap(e,pos){
   const x=pos[0],y=pos[1],touch=e.pointerType!=='mouse';
   if(!G3.ready)return;
   const hit=pickAt(x,y,touch?20:0);
-  if(!hit||(hit.t==='m'&&!S.b[hit.key]&&false)){
+  if(!hit){
     if(UI.sel){UI.sel=null;selChanged();return;}
     const now=e.timeStamp||performance.now(); // dokunuşun gerçek anı: yavaş karelerde de çift dokunuş tanınır
-    if(now-PT.lastEmpty<360){PT.lastEmpty=0;if(G3.cam.gd<G3.cam.bd*0.92)camReset();else camZoom(2.1,x,y);}else PT.lastEmpty=now;
+    if(PT.lastEmpty&&now-PT.lastEmpty<360&&Math.hypot(x-PT.x,y-PT.y)<32){
+      PT.lastEmpty=0;
+      if(G3.cam.gk<0.97)camReset();else camZoom(2.1,x,y);
+    }else{PT.lastEmpty=now;PT.x=x;PT.y=y;}
     return;
   }
+  PT.lastEmpty=0;
   (RT.rings||(RT.rings=[])).push({x,y,t:0});
   if(hit.t==='inc'){
     const r=clickIncident(S,RT,hit.inc);if(!r)return;
@@ -3392,6 +3523,7 @@ function flyIn(){
   document.body.classList.add('cinein');if(!cineIntro(()=>{document.body.classList.remove('cinein');UI.ovDirty=true;UI.sizeSig='';sizeCanvas(true);}))document.body.classList.remove('cinein');
 }
 function cineEnter(){
+  clearTouch();
   if(!G3.ready||CINE.on||UI.modal||UI.tab!=='factory'){return;}
   UI.sel=null;selChanged();document.body.classList.add('cine');
   const d=document.createElement('div');d.id='cineui';d.innerHTML=`<div class="ccap"><span id="cine-s"></span><b id="cine-n"></b></div><div class="cbtns"><button data-act="cineprev" aria-label="${L('Önceki çekim','Previous shot')}">${ic('prev')}</button><button data-act="cinenext" aria-label="${L('Sonraki çekim','Next shot')}">${ic('next')}</button><button data-act="cineshot">${ic('cam')}<span>${L('Fotoğrafı kaydet','Save photo')}</span></button><button data-act="cinex"><span>${L('Çık','Exit')}</span></button></div><i class="flash"></i>`;
@@ -3438,26 +3570,52 @@ function overlayHtml(q){
   return h;
 }
 function placeOverlay(){
-  const list=[],K=G3.uiK||1,sc=K!==1?` scale(${K})`:'';
+  const K=G3.uiK||1,sc=K!==1?' scale('+K+')':'',small=isPhone()||COARSE;
+  const busy=(G3.hudRects||[]).slice(),placed=[],items=[];
+  const bound=(v,a,b)=>Math.max(a,Math.min(v,b));
   for(const key of ORDER){
-    const b=BUILD[key];let el=$('chip-'+key),x,y,chip=true;
-    if(el){const top=G3.ready&&G3.mach[key]?G3.mach[key].top:MH[key];
-      // sevkiyat etiketi operatörlerin üstüne binmesin: yatayda rampanın sol üst köşesinde, dikeyde alanın arkasında durur
-      [x,y]=key!=='depot'?PJ(b.x,b.y-b.h/2,top+0.3):VIEW.mode==='port'?PJ(432,640,top+0.1):PJ(104,522,0.35);}
-    else{el=$('plot-'+key);if(!el)continue;chip=false;[x,y]=PJ(b.x,b.y-b.h/2,key==='depot'?0.4:0.9);}
-    const w=(el.offsetWidth||120)*K,h=(el.offsetHeight||30)*K,off=x<-12||x>SC.W+12||y<-6||y>SC.H+(chip?h:0)+6;
-    el.style.visibility=off?'hidden':'';if(off)continue;
-    x=Math.max(w/2+4,Math.min(SC.W-w/2-4,x));y=chip?Math.max(h+4,Math.min(SC.H-4,y)):Math.max(h/2+4,Math.min(SC.H-h/2-4,y));
-    list.push({el,x,y,chip,w,h,top:chip?y-h:y-h/2});
+    const b=BUILD[key],chip=!!S.b[key],el=$((chip?'chip-':'plot-')+key);
+    if(!el)continue;
+    const top=G3.ready&&G3.mach[key]?G3.mach[key].top:MH[key];
+    const [x,y]=!chip?PJ(b.x,b.y-b.h/2,key==='depot'?0.4:0.9):
+      key!=='depot'?PJ(b.x,b.y-b.h/2,top+0.3):VIEW.mode==='port'?PJ(432,640,top+0.1):PJ(104,522,0.35);
+    const w=el.offsetWidth*K,h=el.offsetHeight*K;
+    let off=x<-12||x>SC.W+12||y<-6||y>SC.H+(chip?h:0)+6;
+    if(off&&small&&G3.ready){
+      // A tall machine can still be in view while its label is above the screen.
+      const z=zone(key),h=chip?MH[key]*0.7:0.15;
+      let l=Infinity,t=Infinity,r=-Infinity,bottom=-Infinity;
+      for(const X of [z.x,z.x+z.w])for(const Y of [z.y,z.y+z.h])for(const H of [0,h]){
+        const [u,v]=PJ(X,Y,H);
+        l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);bottom=Math.max(bottom,v);
+      }
+      off=Math.min(r,SC.W)-Math.max(l,0)<32||Math.min(bottom,SC.H)-Math.max(t,0)<32;
+    }
+    if(off||!w){el.style.visibility='hidden';continue;}
+    items.push({el,x,y:y-(chip?h:h/2),w,h,chip});
   }
-  list.sort((a,b)=>a.top-b.top);
-  for(let i=1;i<list.length;i++)for(let j=0;j<i;j++){
-    const a=list[j],b=list[i];
-    if(Math.abs(a.x-b.x)<(a.w+b.w)/2+4&&b.top<a.top+a.h+3){const d=a.top+a.h+3-b.top;b.top+=d;b.y+=d;}
+  // Accessible actions have priority over locked plots. Reserve space for fixed controls.
+  items.sort((a,b)=>Number(a.el.disabled)-Number(b.el.disabled));
+  for(const {el,x,y,w,h,chip} of items){
+    const edge=5,pad=chip?7:4;
+    const xs=[x],ys=[y];
+    for(const [l,t,r,b] of busy){xs.push(l-w/2-pad,r+w/2+pad);ys.push(t-h-pad,b+pad);}
+    let best=Infinity,X,Y;
+    for(const px of xs)for(const py of ys){
+      const left=bound(px,w/2+edge,SC.W-w/2-edge),top=bound(py,edge,SC.H-h-edge);
+      const score=(left-x)**2+(top-y)**2;
+      if(score>=best||busy.some(([l,t,r,b])=>left+w/2>l&&left-w/2<r&&top<b&&top+h>t))continue;
+      best=score;X=left;Y=top;
+    }
+    if(best===Infinity){
+      if(el.disabled){el.style.visibility='hidden';continue;}
+      X=bound(x,w/2+edge,SC.W-w/2-edge);Y=bound(y,edge,SC.H-h-edge);
+    }
+    const r=[X-w/2-pad,Y-pad,X+w/2+pad,Y+h+pad];busy.push(r);placed.push(r);
+    el.style.visibility='';
+    el.style.transform='translate3d('+X.toFixed(1)+'px,'+(Y+(chip?h:h/2)).toFixed(1)+'px,0) translate(-50%,'+(chip?'-100%':'-50%')+')'+sc;
   }
-  for(const o of list)o.el.style.transform=`translate3d(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px,0) translate(-50%,${o.chip?'-100%':'-50%'})`+sc;
-  // konuşma balonları etiketlerin altında kalmasın diye kapladıkları alan saklanır
-  G3.ovRects=list.map(o=>[o.x-o.w/2-3,o.top-3,o.x+o.w/2+3,o.top+o.h+3]);
+  G3.ovRects=placed;
 }
 function popHtml(){
   const key=UI.sel,b=BUILD[key],lv=S.b[key],cost=buildCost(S,key),n=staffOf(RT,key),mult=STAFF_MULT[Math.min(3,n)];
@@ -3531,10 +3689,38 @@ function tickFactory(force){
   }
   const sel=UI.sel&&S.b[UI.sel]?UI.sel:null;
   const sigP=sel?JSON.stringify([sel,S.b[sel],S.cash>=(buildCost(S,sel)||0),S.buf[sel]&&S.buf[sel].in,S.stock,RT.roleSig,LANG]):'';
-  if(force||UI.sigs.p!==sigP){UI.sigs.p=sigP;const html=sel?popHtml():'',ph=isPhone();$('sheet').innerHTML=ph?html:'';$('popdock').innerHTML=ph?'':html;$('fview').classList.toggle('sel-open',!!sel);}
-  const cr=$('camreset');if(cr&&G3.ready)cr.hidden=!(G3.cam.user&&!G3.cam.focus&&(G3.cam.gd<G3.cam.bd*0.97||Math.abs(G3.cam.gyaw)+Math.abs(G3.cam.geo)>2));
+  if(force||UI.sigs.p!==sigP){
+    UI.sigs.p=sigP;
+    const dock=isPhone()?$('sheet'):$('popdock'),other=isPhone()?$('popdock'):$('sheet');
+    if(other.firstChild)other.replaceChildren();
+    const pop=dock.querySelector('.pop'),id=sel?[LANG,sel,S.b[sel]].join('-'):'';
+    if(!sel){if(pop)dock.replaceChildren();}
+    else if(!pop||pop.dataset.station!==id){
+      dock.innerHTML=popHtml();dock.firstElementChild.dataset.station=id;
+    }else{
+      // Keep the pressed close/upgrade button mounted while inventory changes.
+      const html=popHtml(),dl=pop.querySelector('dl');
+      setH(dl,html.slice(html.indexOf('<dl>')+4,html.indexOf('</dl>')));
+      const upgrade=pop.querySelector('[data-act="build"]');
+      if(upgrade)upgrade.disabled=S.cash<buildCost(S,sel);
+    }
+    $('fview').classList.toggle('sel-open',!!sel);
+  }
+  const cr=$('camreset');if(cr&&G3.ready){
+    const c=G3.cam;
+    cr.hidden=!(c.user&&!c.focus&&(c.gk<0.999||Math.abs(c.gx-c.bx)+Math.abs(c.gy-c.by)>0.001||Math.abs(c.glx)+Math.abs(c.gly)>0.01));
+  }
   // yazıların altında kalmaması gereken kartların sahne içindeki yeri
-  {const sr=$('scene').getBoundingClientRect();G3.hudRects=[hq,ho,$('hud-bar'),cr].map(e=>{if(!e||e.hidden)return null;const r=e.getBoundingClientRect();return r.width?[r.left-sr.left-4,r.top-sr.top-4,r.right-sr.left+4,r.bottom-sr.top+4]:null;}).filter(Boolean);}
+  {
+    const sr=$('scene').getBoundingClientRect();
+    const rects=[hq,ho,$('hud-bar'),cr,document.querySelector('.cinebtn'),document.querySelector('#popdock .pop')].map(el=>{
+      if(!el||el.hidden)return null;
+      const r=el.getBoundingClientRect();
+      return r.width?[r.left-sr.left-5,r.top-sr.top-5,r.right-sr.left+5,r.bottom-sr.top+5]:null;
+    }).filter(Boolean);
+    if(JSON.stringify(rects)!==JSON.stringify(G3.hudRects))UI.ovDirty=true;
+    G3.hudRects=rects;
+  }
   // yeni kurulan etiketler ilk karede yerinde çizilsin
   if(UI.ovDirty&&cv&&cv.isConnected&&SC.W>10){placeOverlay();UI.ovDirty=false;}
 }
@@ -3544,7 +3730,7 @@ function tickRings(){
 
 /* ---------- ihaleler ---------- */
 function relBar(v,cls){return `<div class="meter"><i style="width:${v}%"></i></div><b class="num">${Math.round(v)}</b>`;}
-function leaveFactory(){if(GLB.on)globeStop();const m=$('main');m.className='';document.body.classList.remove('tab-factory');if(UI.ro){UI.ro.disconnect();UI.ro=null;}$('sheet').innerHTML='';}
+function leaveFactory(){clearTouch();if(GLB.on)globeStop();const m=$('main');m.className='';document.body.classList.remove('tab-factory');if(UI.ro){UI.ro.disconnect();UI.ro=null;}$('sheet').innerHTML='';}
 function renderTenders(){
   leaveFactory();
   $('main').innerHTML=`<div class="page tend"><div class="pagehead"><div><div class="eyebrow">${L(`İhaleler ve iş geliştirme`,`Tenders and business development`)}</div><h1>${L(`Sekiz ülke, tek sözleşme`,`Eight countries, one supplier each`)}</h1>
@@ -3676,6 +3862,7 @@ function tickPress(){
 
 /* ---------- modallar ---------- */
 function openModal(kind,html,narrow,keep){
+  clearTouch();
   const v=$('veil'),cur=v.querySelector('.modal');
   if(keep&&cur&&UI.modal===kind){const y=cur.scrollTop;cur.innerHTML=html;cur.scrollTop=y;return;}
   UI.modal=kind;
@@ -3754,7 +3941,7 @@ function archiveLink(){
 }
 function openArchive(link){
   if(archiveReader.open)return;
-  archiveOpener=link;
+  clearTouch();archiveOpener=link;
   $('archive-reader-title').textContent=L('Dosyalar','Case files');
   archiveClose.textContent=L('Oyuna dön','Back to game');
   const frame=document.createElement('iframe');
@@ -4027,6 +4214,7 @@ function frameBody(ts){
 
 /* ---------- etkileşim ---------- */
 function act(a,btn,e){
+  PT.lastEmpty=0;
   const d=btn.dataset;
   switch(a){
     case 'tab':setTab(d.tab);break;
