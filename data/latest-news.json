@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-27T07:56:56Z",
+  "last_successful_scan": "2026-12-28T06:03:59Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -294,6 +294,20 @@
       "summary": {
         "tr": "The Ledgers, SICPA’nın Filipinler’deki yakıt işaretleme önerisini ve rekabet sürecini inceledi. Habere göre proje onaylanıp rakip tekliflere açılırsa, ilk teklif sahibi olarak SICPA’ya en iyi rakip teklifi eşleştirmesi için 30 gün tanınacak; proje henüz onay bekliyor.",
         "en": "The Ledgers examines SICPA’s proposed Philippine fuel-marking project and competitive process. It reports that if the project is approved and opened to challengers, SICPA as original proponent would have 30 days to match the best competing offer; the project remains pending approval."
+      }
+    },
+    {
+      "id": "ledgers-swiss-complaint-2026-12-27",
+      "date": "2026-12-27",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/sicpa-turkey-tax-stamp-tender-swiss-criminal-complaint",
+      "title": {
+        "tr": "The Ledgers: Türkiye bandrol ihalesi belgeleri İsviçre savcılığına yönelik şikâyette yer aldı",
+        "en": "The Ledgers: Türkiye tax-stamp tender documents included in Swiss criminal complaint"
+      },
+      "summary": {
+        "tr": "The Ledgers, 2014 Türkiye bandrol ihalesine ilişkin belgelerin İsviçre federal savcılığına hitaben hazırlanan bir suç duyurusuna eklendiğini bildirdi. Yayın, savcılığın şikâyeti aldığını veya yeni soruşturma açtığını doğrulayamadığını; belgelerin tek başına iddia edilen ödemelerin yapıldığını kanıtlamadığını belirtti.",
+        "en": "The Ledgers reports that documents concerning Türkiye’s 2014 tax-stamp tender were included in a criminal complaint addressed to Swiss federal prosecutors. The publication says it could not confirm receipt or the opening of a new investigation, and that the documents alone do not establish that the alleged payments were made."
       }
     }
   ]
