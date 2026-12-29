@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-28T06:03:59Z",
+  "last_successful_scan": "2026-12-29T08:34:38Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -308,6 +308,20 @@
       "summary": {
         "tr": "The Ledgers, 2014 Türkiye bandrol ihalesine ilişkin belgelerin İsviçre federal savcılığına hitaben hazırlanan bir suç duyurusuna eklendiğini bildirdi. Yayın, savcılığın şikâyeti aldığını veya yeni soruşturma açtığını doğrulayamadığını; belgelerin tek başına iddia edilen ödemelerin yapıldığını kanıtlamadığını belirtti.",
         "en": "The Ledgers reports that documents concerning Türkiye’s 2014 tax-stamp tender were included in a criminal complaint addressed to Swiss federal prosecutors. The publication says it could not confirm receipt or the opening of a new investigation, and that the documents alone do not establish that the alleged payments were made."
+      }
+    },
+    {
+      "id": "senegal-tax-stamps-sicpa-2026-12-23",
+      "date": "2026-12-23",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/senegal-tax-stamp-decree-togo-and-sicpa",
+      "title": {
+        "tr": "Senegal’in vergi bandrolü planı ve SICPA’nın hazırlıkları incelendi",
+        "en": "Senegal tax-stamp plan and SICPA preparations examined"
+      },
+      "summary": {
+        "tr": "The Ledgers, Senegal’in bandrol düzenlemesi, Togo modeli ve SICPA’nın Dakar’daki hazırlıklarına ilişkin haber ve belgeleri inceledi. Yayın, ihalenin yapılıp yapılmadığının ve sözleşmenin SICPA’ya verilip verilmediğinin resmen doğrulanmadığını bildiriyor.",
+        "en": "The Ledgers examines Senegal’s tax-stamp rules, the Togo model and reports and documents about SICPA’s preparations in Dakar. The publication says neither the existence of a tender nor a contract award to SICPA has been officially confirmed."
       }
     }
   ]
