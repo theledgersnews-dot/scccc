@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2026-12-31T06:01:03Z",
+  "last_successful_scan": "2027-01-01T08:41:52Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -322,6 +322,20 @@
       "summary": {
         "tr": "The Ledgers, Senegal’in bandrol düzenlemesi, Togo modeli ve SICPA’nın Dakar’daki hazırlıklarına ilişkin haber ve belgeleri inceledi. Yayın, ihalenin yapılıp yapılmadığının ve sözleşmenin SICPA’ya verilip verilmediğinin resmen doğrulanmadığını bildiriyor.",
         "en": "The Ledgers examines Senegal’s tax-stamp rules, the Togo model and reports and documents about SICPA’s preparations in Dakar. The publication says neither the existence of a tender nor a contract award to SICPA has been officially confirmed."
+      }
+    },
+    {
+      "id": "ledgers-sicpa-swiss-claims-2026-12-31",
+      "date": "2026-12-31",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/sicpa-centenary-75-million-franc-claims-four-continents",
+      "title": {
+        "tr": "SICPA için İsviçre’de iki alacak başvurusu hazırlandığı bildirildi",
+        "en": "Two debt enforcement applications against SICPA reportedly prepared in Switzerland"
+      },
+      "summary": {
+        "tr": "The Ledgers, SICPA aleyhine iki icra başvurusu hazırlandığını ve taleplerin faiz dahil yaklaşık 75,7 milyon İsviçre frangı olarak hesaplandığını bildirdi. Yayına göre başvuruların yapıldığı ve dosya numaraları doğrulanmadı; hesap bağımsız olarak teyit edilmedi ve tutar kesinleşmiş borç değil.",
+        "en": "The Ledgers reports that two debt enforcement applications against SICPA have been prepared, with claims estimated at about CHF 75.7 million including interest. The publication says filing and case numbers remain unconfirmed, the calculation has not been independently verified, and the amount is not a debt established by a final ruling."
       }
     }
   ]
