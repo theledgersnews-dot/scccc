@@ -1,5 +1,5 @@
 {
-  "last_successful_scan": "2027-01-01T08:41:52Z",
+  "last_successful_scan": "2027-01-02T06:03:39Z",
   "baseline": "2026-11-16",
   "items": [
     {
@@ -336,6 +336,20 @@
       "summary": {
         "tr": "The Ledgers, SICPA aleyhine iki icra başvurusu hazırlandığını ve taleplerin faiz dahil yaklaşık 75,7 milyon İsviçre frangı olarak hesaplandığını bildirdi. Yayına göre başvuruların yapıldığı ve dosya numaraları doğrulanmadı; hesap bağımsız olarak teyit edilmedi ve tutar kesinleşmiş borç değil.",
         "en": "The Ledgers reports that two debt enforcement applications against SICPA have been prepared, with claims estimated at about CHF 75.7 million including interest. The publication says filing and case numbers remain unconfirmed, the calculation has not been independently verified, and the amount is not a debt established by a final ruling."
+      }
+    },
+    {
+      "id": "ledgers-amon-notice-2027-01-01",
+      "date": "2027-01-01",
+      "source": "The Ledgers",
+      "url": "https://www.theledgers.news/reports/sicpa-philippe-amon-formal-notice-death-threats-surveillance-allegations",
+      "title": {
+        "tr": "The Ledgers, Philippe Amon’a gönderildiğini bildirdiği ihtarnameyi inceledi",
+        "en": "The Ledgers examines formal notice it says was sent to Philippe Amon"
+      },
+      "summary": {
+        "tr": "The Ledgers, bir destekçisinin tehdit ve takip iddialarını içeren, 15 Aralık 2026 tarihli ihtarnamenin Philippe Amon’a gönderildiğini bildirdi. Yayın, iddia edilen tehditlerle Amon veya SICPA arasında bağlantı kurulmadığını ve ihtarnameye yanıt verilip verilmediğini doğrulayamadığını belirtiyor.",
+        "en": "The Ledgers reports that a formal notice dated 15 December 2026 describing a supporter’s allegations of threats and surveillance was sent to Philippe Amon. The publication says no link between the alleged threats and Amon or SICPA has been established and it could not confirm whether a response was given."
       }
     }
   ]
